@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-collider"
+version = "0.1.0"
+description = "A computational particle-physics experiment: from beam acceleration to Higgs reconstruction"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "matplotlib>=3.8",
+    "pandas>=2.1",
+    "vector>=1.3",
+    "particle>=0.23",
+    "awkward>=2.6",
+    "hist>=2.7",
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mini_collider*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

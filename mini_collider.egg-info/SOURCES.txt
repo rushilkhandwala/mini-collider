@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+mini_collider/__init__.py
+mini_collider.egg-info/PKG-INFO
+mini_collider.egg-info/SOURCES.txt
+mini_collider.egg-info/dependency_links.txt
+mini_collider.egg-info/requires.txt
+mini_collider.egg-info/top_level.txt
+mini_collider/particles/__init__.py
+mini_collider/particles/conservation.py
+mini_collider/particles/event_record.py
+mini_collider/particles/particle_state.py
+mini_collider/particles/pdg_data.py
+tests/test_particles.py

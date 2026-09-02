@@ -1,0 +1,93 @@
+# Global simulation configuration for MINI-COLLIDER
+# All energies in GeV, lengths in metres, magnetic fields in Tesla.
+# Natural units: c = 1, hbar = 1 throughout the codebase.
+
+simulation:
+  seed: 42
+  n_signal_events: 10000
+  n_background_events: 10000
+  output_dir: "output"
+
+beam:
+  beam_energy_gev: 6500.0          # per beam → √s = 13 TeV
+  n_particles: 200                  # particles per beam (visualisation/lattice)
+  emittance_x_m: 3.75e-6            # normalised horizontal emittance [m·rad]
+  emittance_y_m: 3.75e-6            # normalised vertical emittance [m·rad]
+  momentum_spread: 1.1e-4           # δp/p (rms)
+  sigma_x_m: 16.0e-6                # transverse rms size at IP [m]
+  sigma_y_m: 16.0e-6
+  particle_name: "p"                # proton
+
+accelerator:
+  n_fodo_cells: 6
+  fodo_cell_length_m: 100.0
+  dipole_B_T: 8.33                  # LHC main dipole field [T]
+  quad_gradient_T_per_m: 200.0      # ~LHC quadrupole gradient
+
+collision:
+  sqrt_s_gev: 13000.0               # centre-of-mass energy
+  # Toy PDF: q(x) ∝ (1-x)^3 / x,  g(x) ∝ (1-x)^5 / x
+  # These are intentionally simplified; see collision/kinematics.py
+
+monte_carlo:
+  # Relative production cross-sections (normalisation only; absolute values not needed)
+  # gg→H: ~50 pb,  qq→ZZ: ~15 pb (rough LHC values at 13 TeV)
+  xs_gg_fusion_pb: 50.0
+  xs_qq_zz_pb: 15.0
+  # Forced decay: H→ZZ*→4l is forced; small BR is tracked as event weight
+  force_higgs_to_zz4l: true
+  max_decay_depth: 10
+
+higgs:
+  mass_gev: 125.09
+  width_gev: 0.00407                # PDG Γ_H = 4.07 MeV
+
+z_boson:
+  mass_gev: 91.1876
+  width_gev: 2.4952
+  # Z* lower mass cutoff: below this, off-shell Z* is unphysical
+  min_offshell_mass_gev: 0.002      # 2 m_e
+
+detector:
+  B_field_T: 3.8                    # CMS solenoid
+
+  tracker:
+    eta_max: 2.5
+    # Resolution: σ(pT)/pT = sqrt((a*pT)^2 + b^2)  [pT in GeV]
+    resolution_a: 1.5e-4            # ~CMS inner tracker order of magnitude
+    resolution_b: 5.0e-3
+    efficiency: 0.98
+
+  ecal:
+    eta_max: 3.0
+    # Resolution: σ(E)/E = a/sqrt(E) ⊕ b/E ⊕ c
+    resolution_stochastic: 0.03     # a [GeV^0.5]
+    resolution_noise: 0.20          # b [GeV]
+    resolution_constant: 0.005      # c
+    efficiency: 0.99
+
+  hcal:
+    eta_max: 5.0
+    resolution_stochastic: 0.85     # a [GeV^0.5]
+    resolution_noise: 0.0
+    resolution_constant: 0.05       # c
+    efficiency: 0.95
+
+  muon:
+    eta_max: 2.4
+    # Resolution: σ(pT)/pT = sqrt((a*pT)^2 + b^2)
+    resolution_a: 2.0e-4
+    resolution_b: 2.0e-3
+    efficiency: 0.97
+
+reconstruction:
+  lepton_pt_min_gev: 5.0
+  lepton_eta_max: 2.5
+  z_mass_window_gev: [12.0, 120.0]
+  z_on_shell_window_gev: [40.0, 120.0]
+  z_off_shell_window_gev: [12.0, 120.0]
+
+analysis:
+  m4l_range_gev: [70.0, 180.0]
+  m4l_bins: 44
+  signal_window_gev: [115.0, 135.0]
